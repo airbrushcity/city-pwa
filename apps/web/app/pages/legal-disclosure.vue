@@ -1,0 +1,27 @@
+<template>
+  <div class="w-full p-5 overflow-x-auto no-preflight" v-html="getHTMLTexts()" />
+</template>
+
+<script setup lang="ts">
+const { data, getLegalTexts } = useLegalInformation();
+const { getRobots, setRobotForStaticPage } = useRobots();
+const { setPageMeta } = usePageMeta();
+
+const icon = 'page';
+setPageMeta(t('legal.legalDisclosure'), icon);
+
+definePageMeta({
+  pageType: 'static',
+});
+
+await getLegalTexts({
+  type: 'LegalDisclosure',
+});
+
+const getHTMLTexts = () => {
+  return data.value.htmlText ?? '';
+};
+
+await getRobots();
+setRobotForStaticPage('LegalDisclosure');
+</script>
